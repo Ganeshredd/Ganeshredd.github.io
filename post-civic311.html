@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Civic311 checks whether a “closed” city request was really done · Ganesh Reddy</title>
+<meta name="description" content="The four checks behind Civic311, how it keeps evidence trustworthy, and first results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--soft:light-dark(#f3f5f9,#141a23);--ink:light-dark(#11151c,#e9eef5);--mute:light-dark(#5b6575,#93a0b3);--line:light-dark(#e3e7ee,#262f3c);--blue:light-dark(#3e63dd,#7b9cff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Sora,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}.m{font-family:"JetBrains Mono",monospace}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}.top a{text-decoration:none;color:var(--ink);font-weight:700}.top a.b{color:var(--mute);font-weight:600;font-size:15px}
+article{max-width:700px;margin:0 auto;padding:clamp(36px,6vw,72px) 20px}
+.meta{color:var(--mute);font-size:14px}.tag{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);margin-left:8px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.1;margin:12px 0 18px;text-wrap:balance;font-weight:800}
+.lede{font-size:19px;color:var(--mute)}
+h2{font-size:24px;margin:38px 0 8px;line-height:1.2}
+li{margin:6px 0}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:22px 0}
+.back{display:inline-block;margin-top:36px;font-weight:600}
+footer{padding:24px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html">Ganesh Reddy</a><a class="b" href="index.html#writing">All writing</a></header>
+<article>
+<div class="meta m">Dec 2026<span class="tag">Research</span></div>
+<h1>How Civic311 checks whether a “closed” city request was really done</h1>
+<p class="lede">A 311 request marked “closed” tells you the city says the job is done. It doesn’t tell you the job was done. Civic311 is my attempt to check the difference with evidence.</p>
+<h2>The question</h2>
+<p>Cities publish service-request data: potholes, streetlights, missed pickups. Each request has a status, and many link to work orders that crews complete in the field. If those two records disagree, either the data is wrong or the work didn’t happen the way the status says. Both are worth knowing.</p>
+<h2>Four checks</h2>
+<p>Civic311 runs every closed request through configurable rules that look for four kinds of trouble:</p>
+<ul>
+<li><b>Conflicting status:</b> the request is closed, but its linked work order is still open or was cancelled.</li>
+<li><b>Missing evidence:</b> the request is closed with no work order or other record showing work was done.</li>
+<li><b>Incomplete relationships:</b> links between requests and work orders that point nowhere or don’t line up.</li>
+<li><b>Timestamp anomalies:</b> for example, a request closed before its work order was completed.</li>
+</ul>
+<h2>Keeping the evidence trustworthy</h2>
+<p>A finding is only useful if someone else can reproduce it. Civic311 hashes source data with SHA-256 so I can show the records weren’t altered, and every flag points back to the exact source records behind it. The rules are configurable, so a reviewer can see what was checked and change it.</p>
+<h2>First results</h2>
+<div class="box"><p style="margin:0">I reviewed <b>20,662</b> government records covering <b>20,291</b> unique service requests and <b>19,436</b> work orders. The engine flagged <b>5,378</b> requests for evidence review and found <b>36</b> potential status inconsistencies.</p></div>
+<p>“Potential” is doing real work in that sentence. A flag means the records disagree, not that anyone did something wrong. Each one needs validation before it’s a finding, which is why I built a Streamlit dashboard for reviewing the evidence behind every flagged request. The engine’s 10 automated tests all pass, but tests prove the code does what I meant, not that the data means what I think.</p>
+<h2>What’s next</h2>
+<p>I’ve filed public records requests in Chicago, San Antonio and Tampa to see whether the same checks hold up across cities with different systems and data formats. If they do, Civic311 becomes a reusable way to audit public service data. If they don’t, I’ll learn where the rules need to bend.</p>
+<a class="back" href="index.html#writing">← Back to all writing</a>
+</article>
+<footer>© 2026 Venkataganesh Reddy Annapureddy · <a href="https://ganeshredd.github.io/ganesh_portfolio/">Portfolio</a></footer>
+</body>
+</html>

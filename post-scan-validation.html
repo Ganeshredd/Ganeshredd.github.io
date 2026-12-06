@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before you send a vulnerability report: validating scan findings · Ganesh Reddy</title>
+<meta name="description" content="Turning raw scanner output into findings engineers trust.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--soft:light-dark(#f3f5f9,#141a23);--ink:light-dark(#11151c,#e9eef5);--mute:light-dark(#5b6575,#93a0b3);--line:light-dark(#e3e7ee,#262f3c);--blue:light-dark(#3e63dd,#7b9cff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Sora,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}.m{font-family:"JetBrains Mono",monospace}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}.top a{text-decoration:none;color:var(--ink);font-weight:700}.top a.b{color:var(--mute);font-weight:600;font-size:15px}
+article{max-width:700px;margin:0 auto;padding:clamp(36px,6vw,72px) 20px}
+.meta{color:var(--mute);font-size:14px}.tag{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);margin-left:8px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.1;margin:12px 0 18px;text-wrap:balance;font-weight:800}
+.lede{font-size:19px;color:var(--mute)}
+h2{font-size:24px;margin:38px 0 8px;line-height:1.2}
+li{margin:6px 0}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:22px 0}
+.back{display:inline-block;margin-top:36px;font-weight:600}
+footer{padding:24px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html">Ganesh Reddy</a><a class="b" href="index.html#writing">All writing</a></header>
+<article>
+<div class="meta m">Dec 2026<span class="tag">Vulnerability management</span></div>
+<h1>Before you send a vulnerability report: validating scan findings</h1>
+<p class="lede">Raw scanner output isn’t a vulnerability report. It’s a list of suspicions. The work that makes engineers trust a report happens between the scan and the send button.</p>
+<h2>1. Know what kind of scan you ran</h2>
+<p>Unauthenticated scans see a system from the outside and often infer versions from banners and responses. Authenticated scans log in and read installed packages and configuration directly. Authenticated results are usually far more accurate, so when a finding only shows up unauthenticated, I treat it as a lead, not a fact.</p>
+<h2>2. Check the finding against the source</h2>
+<p>For each finding I compare what the scanner claims with the reference behind it: the CVE entry in the National Vulnerability Database, the relevant CIS Benchmark for configuration findings, and vendor or CISA guidance. Does the affected version range actually include what’s installed? Does the condition the check describes really apply here?</p>
+<h2>3. Hunt the usual false positives</h2>
+<ul>
+<li><b>Backported patches:</b> some Linux distributions fix a vulnerability without changing the version number a banner reports, so a version-based check flags a system that is already patched.</li>
+<li><b>Stale or wrong assets:</b> decommissioned hosts, reused IP addresses, or a scan that hit the wrong range.</li>
+<li><b>Compensating controls:</b> a weakness that exists but can’t be reached, which changes its priority even if it doesn’t remove it.</li>
+</ul>
+<p>Removing false positives isn’t about making numbers look better. Every bad finding you send costs an engineer time and costs you credibility on the next report.</p>
+<h2>4. Prioritize with context, not just scores</h2>
+<p>A CVSS score describes a vulnerability in general. Priority depends on your environment: is the system internet-facing, does it hold sensitive data, is the flaw being exploited in the wild? I rank findings with that context so teams fix what matters first.</p>
+<h2>5. Close the loop</h2>
+<p>A ticket marked “fixed” isn’t fixed until a rescan confirms it. I verify remediation with a follow-up scan and report progress to the teams involved. That last step is what turns scanning into a vulnerability management program.</p>
+<a class="back" href="index.html#writing">← Back to all writing</a>
+</article>
+<footer>© 2026 Venkataganesh Reddy Annapureddy · <a href="https://ganeshredd.github.io/ganesh_portfolio/">Portfolio</a></footer>
+</body>
+</html>
