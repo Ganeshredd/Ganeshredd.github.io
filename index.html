@@ -22,15 +22,58 @@ h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}a{color:var(--blue)}.m{font
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
+
+<style>
+.hero3d{--night:#0b0f15;--paper:#eef3fb;--muted:#8b98ab;position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--night);color:var(--paper);cursor:crosshair;touch-action:pan-y;font-family:Sora,system-ui,sans-serif}
+.hero3d[data-phase=ready]{cursor:none}
+.hero3d::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");filter:invert(1);opacity:.05}
+.h3-stage{position:absolute;inset:0}.h3-stage canvas{width:100%;height:100%;display:block}
+.h3-load{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .5s .15s}
+.hero3d[data-phase=ready] .h3-load{opacity:0}
+.h3-ring{position:absolute;width:220px;height:220px;top:50%;left:50%;translate:-50% -50%;overflow:visible}
+.h3-ring circle{fill:color-mix(in srgb,var(--paper) 18%,transparent);r:1.6px;transition:fill .25s,r .25s}
+.h3-ring circle[data-on]{fill:var(--paper);r:2.2px}
+.h3-count{position:absolute;top:50%;left:50%;translate:-50% -60%;font:34px "JetBrains Mono",monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.h3-lab{position:absolute;top:50%;left:50%;translate:-50% 26px;font:11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;opacity:.5;white-space:nowrap}
+.h3-t{position:absolute;margin:0;opacity:0;transition:opacity .9s,translate .9s cubic-bezier(.22,1,.36,1)}
+.h3-logo{top:20px;left:clamp(20px,4vw,64px);font:26px "Instrument Serif",Georgia,serif;color:inherit;text-decoration:none}
+.hero3d[data-phase=ready] .h3-logo{opacity:.9}.h3-logo:hover,.h3-logo:focus-visible{opacity:1!important;text-decoration:underline;text-underline-offset:4px}
+.h3-name,.h3-tag{font-weight:400;font-size:clamp(17px,1.6vw,24px);letter-spacing:-.01em;top:50%;translate:0 calc(10px - 50%);line-height:1.3}
+.h3-name{left:clamp(20px,4vw,64px);max-width:min(26vw,320px)}.h3-tag{max-width:min(26vw,320px)}.h3-tag{right:clamp(20px,4vw,64px);color:var(--muted);transition-delay:.12s;text-align:right}
+.hero3d[data-phase=ready] .h3-name,.hero3d[data-phase=ready] .h3-tag{opacity:1;translate:0 -50%}
+.h3-hint{bottom:22px;left:50%;translate:-50% 10px;font:11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;transition-delay:.5s}
+.hero3d[data-phase=ready] .h3-hint{opacity:.45;translate:-50% 0}
+.h3-pill{position:absolute;bottom:20px;left:20px;z-index:7;background:#fff;color:#111;font:12px "JetBrains Mono",monospace;letter-spacing:.04em;padding:8px 12px;border-radius:6px;text-decoration:none;box-shadow:0 0 0 1px #1111111a,0 10px 24px -12px #0006;animation:h3up .6s cubic-bezier(.22,1,.36,1) 4s both}
+@keyframes h3up{0%{opacity:0;transform:translateY(8px)}}
+@media(max-width:700px){.h3-name,.h3-tag{font-size:16px;top:72px;translate:0 10px}.h3-tag{top:98px;left:clamp(20px,4vw,64px);right:auto;text-align:left;font-size:14px}.h3-name,.h3-tag{max-width:none}.hero3d[data-phase=ready] .h3-name,.hero3d[data-phase=ready] .h3-tag{translate:0 0}.h3-hint{bottom:60px}}
+@media(max-width:600px){.h3-pill{padding:6px 9px;font-size:11px;bottom:12px;left:auto;right:12px}}
+@media (prefers-reduced-motion:reduce){.h3-load,.h3-t{transition:none}.h3-pill{animation:none}}
+</style>
+<section class="hero3d" id="hero3d" data-phase="loading">
+  <div class="h3-stage" id="h3stage" aria-hidden="true"></div>
+  <div class="h3-load" role="progressbar" aria-label="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <svg class="h3-ring" id="h3ring" viewBox="-110 -110 220 220"></svg>
+    <span class="h3-count" id="h3count">000</span><span class="h3-lab" id="h3lab">66,000 dots</span>
+  </div>
+  <a class="h3-t h3-logo" href="./">Ganesh.</a>
+  <h1 class="h3-t h3-name">Venkataganesh Reddy</h1>
+  <p class="h3-t h3-tag">Finds what’s wrong, proves it with evidence</p>
+  <p class="h3-t h3-hint">Move the light · scroll for more</p>
+  <a class="h3-pill" href="https://ganeshredd.github.io/ganesh_portfolio/">See the security report →</a>
+</section>
 
 <style>
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
 .top b{font-size:17px}.top nav{display:flex;gap:2px}.top nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;min-height:44px;display:flex;align-items:center}.top nav a:hover{color:var(--ink)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,60px);align-items:center}
 .hi{font-size:18px;color:var(--mute);margin:0 0 6px}
-.hero h1{font-size:clamp(40px,5.6vw,52px);font-weight:800;letter-spacing:-.02em}
+.hero .h1{font-size:clamp(40px,5.6vw,52px);font-weight:800;letter-spacing:-.02em}
 .hero p.lede{font-size:18px;margin:16px 0 22px;max-width:52ch}
 .links{display:grid;gap:10px;max-width:520px}
 .lk{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;background:var(--bg);transition:border-color .2s,transform .2s}
@@ -39,11 +82,10 @@ h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}a{color:var(--blue)}.m{font
 .fig{position:relative;min-height:460px;background:var(--soft);border-radius:22px;border:1px solid var(--line)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}.fig{min-height:420px}}
 </style>
-<header class="top"><b>Ganesh Reddy</b><nav><a href="#about">About</a><a href="#writing">Writing</a></nav></header>
 <section class="band"><div class="in hero">
   <div>
     <p class="hi">Hi, I’m</p>
-    <h1>Venkataganesh Reddy Annapureddy</h1>
+    <h2 class="h1">Venkataganesh Reddy Annapureddy</h2>
     <p class="lede">Call me Ganesh. I’m a cybersecurity engineer in Tampa who likes finding where systems quietly go wrong, and proving it with evidence.</p>
     <div class="links">
       <a class="lk p" href="https://ganeshredd.github.io/ganesh_portfolio/">My portfolio <span>the security report →</span></a>
@@ -119,6 +161,105 @@ const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const n=
   s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=o};
 const ro=new ResizeObserver(draw);ro.observe(s);draw();
 }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
+const hero=document.getElementById('hero3d'),stage=document.getElementById('h3stage'),ringSvg=document.getElementById('h3ring'),countEl=document.getElementById('h3count'),labEl=document.getElementById('h3lab'),loadEl=hero.querySelector('.h3-load');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N=66000,NS='http://www.w3.org/2000/svg';
+const circles=[];for(let i=0;i<96;i++){const a=i/96*Math.PI*2-Math.PI/2,c=document.createElementNS(NS,'circle');c.setAttribute('cx',(92*Math.cos(a)).toFixed(2));c.setAttribute('cy',(92*Math.sin(a)).toFixed(2));c.setAttribute('r','1.6');ringSvg.append(c);circles.push(c)}
+function setProg(p){p=Math.max(0,Math.min(1,p));circles.forEach((c,i)=>{if(i/96<p)c.setAttribute('data-on','');else c.removeAttribute('data-on')});const v=Math.round(p*100);countEl.textContent=String(v).padStart(3,'0');loadEl.setAttribute('aria-valuenow',v)}
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>r()));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- build the dots from the portrait ---------- */
+async function fetchImg(url,from,to){const r=await fetch(url);if(!r.ok)throw new Error(url);const len=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;setProg(from+(to-from)*(len?got/len:Math.min(.95,got/120000)))}
+  const bmp=await createImageBitmap(new Blob(parts));const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0);return{w:c.width,h:c.height,d:g.getImageData(0,0,c.width,c.height).data}}
+async function build(){
+  const P=await fetchImg('portrait.png',0,.45),Dp=await fetchImg('depth.png',.45,.6),W=P.w,H=P.h;
+  const A=(x,y)=>P.d[(y*W+x)*4+3],dep=(x,y)=>{x=Math.max(0,Math.min(W-1,x));y=Math.max(0,Math.min(H-1,y));return Dp.d[(y*W+x)*4]/255};
+  const inside=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(A(x,y)>128)inside.push(x,y);
+  const pos=new Float32Array(N*3),nor=new Float32Array(N*3),rnd=new Float32Array(N),col=new Float32Array(N*3),shade=new Float32Array(N*2);
+  const HW=4.6,WW=HW*W/H,DZ=.9,px=WW/W,K=DZ/(2*px),chunk=Math.ceil(N/10);let gx0=1e9,gx1=-1e9;
+  for(let c=0,k=0;c<10;c++){for(let i=0;i<chunk&&k<N;i++,k++){let j,x,y;do{j=(Math.random()*inside.length/2|0)*2;x=inside[j];y=inside[j+1]}while(Math.random()>(((x/W-.51)/.24)**2+((y/H-.38)/.34)**2<1?1:.4));const fx=x+Math.random(),fy=y+Math.random(),o=(y*W+x)*4;
+      const d=dep(x,y),nx=-(dep(x+1,y)-dep(x-1,y))*K,ny=(dep(x,y+1)-dep(x,y-1))*K,l=Math.hypot(nx,ny,1);
+      const wx=(fx/W-.5)*WW,wy=2.15-fy/H*HW,wz=d*DZ-.35;pos.set([wx,wy,wz],k*3);nor.set([nx/l,ny/l,1/l],k*3);rnd[k]=Math.random();
+      col.set([P.d[o]/255,P.d[o+1]/255,P.d[o+2]/255],k*3);
+      const lap=dep(x+2,y)+dep(x-2,y)+dep(x,y+2)+dep(x,y-2)-4*d,edge=A(Math.min(W-1,x+2),y)<128||A(Math.max(0,x-2),y)<128||A(x,Math.max(0,y-2))<128;
+      shade[k*2]=Math.max(-1,Math.min(1,-lap*18+(edge?.6:0)));shade[k*2+1]=edge?.5:0;gx0=Math.min(gx0,wx);gx1=Math.max(gx1,wx)}
+    setProg(.6+.4*(c+1)/10);await tick()}
+  return{pos,nor,rnd,col,shade,gx0,gx1}
+}
+
+/* ---------- shaders ---------- */
+const VS=`attribute vec3 aNormal;attribute float aRand;attribute vec3 aCol;attribute vec2 aShade;
+uniform float uTime,uAssemble,uSize,uGlint,uShine,uRingRadius;uniform vec2 uHead;uniform vec3 uLight,uRingCenter;
+varying float vB,vA,vShine,vGlint;varying vec3 vCol;
+mat3 rY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
+mat3 rX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
+void main(){float hd=smoothstep(-1.3,-.6,position.y);vec3 piv=vec3(0.,-1.,0.);mat3 R=rY(uHead.x*(.25+.75*hd))*rX(uHead.y*hd);vec3 home=R*(position-piv)+piv;vec3 n=normalize(R*aNormal);
+float r2=fract(sin(aRand*91.7)*43758.5453);home+=n*sin(uTime*1.4+aRand*60.)*.006;
+float t=clamp((uAssemble-aRand*.45)/.55,0.,1.);float e=t<.5?4.*t*t*t:1.-pow(-2.*t+2.,3.)/2.;
+float a=aRand*6.2831853-1.5707963;float rr=uRingRadius*(1.+(r2-.5)*.06);vec3 st=uRingCenter+vec3(cos(a)*rr,-sin(a)*rr,0.);
+vec3 p=mix(st,home,e)+vec3(sin(aRand*40.+uTime*.3),cos(aRand*31.),.9+r2*1.4)*sin(e*3.14159265)*.45;
+vec3 tl=uLight-p;float lit=max(dot(n,normalize(tl)),0.)/(1.+dot(tl,tl)*.32);float key=max(dot(n,normalize(vec3(-.5,.6,.7))),0.);
+float facing=normalize(normalMatrix*n).z;float rim=pow(1.-abs(facing),3.);
+float b=.42+key*.18+lit*1.1+rim*.1;b*=mix(.55,1.,smoothstep(-.3,.25,facing));
+float rg=aShade.x;b*=rg>0.?1.+rg*.7:1.+rg*.5;b+=aShade.y*(.26+key*.3);
+float lum=dot(aCol,vec3(.299,.587,.114));b*=.12+pow(lum,1.25)*1.75;b*=.7+r2*.5;
+float gl=smoothstep(.09,0.,abs(home.x-uGlint))*.55;b+=gl*1.2;
+float band=home.y-home.x*.5-uShine;float sh=exp(-band*band*4.);b+=sh*1.3;
+vB=b;vA=mix(.75,1.,e);vShine=sh;vGlint=gl;vCol=aCol;
+vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uSize*(.5+r2*r2*.75)*(1.+sh*.6)/-mv.z;}`;
+const FS=`uniform vec3 uInk,uTech,uCream;varying float vB,vA,vShine,vGlint;varying vec3 vCol;
+void main(){vec2 c=gl_PointCoord-.5;float r=length(c);if(r>.5)discard;float a=exp(-16.*r*r)*vA;
+vec3 ink=mix(uInk,min(vCol*1.35,vec3(1.)),.5);ink=mix(ink,uCream,vShine*.6);ink=mix(ink,uTech,vGlint*.7);gl_FragColor=vec4(ink*vB,a);}`;
+const LVS=`uniform float uOn,uSize;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=240.*uSize*uOn/-mv.z;}`;
+const LFS=`uniform float uOn;void main(){float r=length(gl_PointCoord-.5)*2.;float v=smoothstep(.14,.08,r)+exp(-4.*r)*.45+exp(-12.*r)*.7;v*=smoothstep(1.,.75,r)*uOn;gl_FragColor=vec4(vec3(1.,.97,.92)*v,1.);}`;
+const DVS=`attribute float aRand;uniform float uTime,uSize,uOn;uniform vec3 uInk;varying float vV;
+void main(){vec3 p=position;p.y=mod(p.y+uTime*(.03+aRand*.05)+6.,12.)-6.;p.x+=sin(uTime*.2+aRand*40.)*.15;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=22.*uSize*(.5+aRand)/-mv.z;vV=(.1+aRand*.18)*uOn;}`;
+const DFS=`uniform vec3 uInk;varying float vV;void main(){vec2 c=gl_PointCoord-.5;float r=length(c);if(r>.5)discard;gl_FragColor=vec4(uInk*vV,exp(-16.*r*r));}`;
+
+async function main(){
+  let renderer;try{renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'})}catch(e){throw e}
+  const dpr=Math.min(devicePixelRatio,2);renderer.setPixelRatio(dpr);renderer.setClearColor(0x0b0f15);stage.append(renderer.domElement);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100),tgt=new THREE.Vector3(0,-.15,0),T15=Math.tan(Math.PI/12);
+  const D=await build();
+  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(D.pos,3));G.setAttribute('aNormal',new THREE.BufferAttribute(D.nor,3));G.setAttribute('aRand',new THREE.BufferAttribute(D.rnd,1));G.setAttribute('aCol',new THREE.BufferAttribute(D.col,3));G.setAttribute('aShade',new THREE.BufferAttribute(D.shade,2));
+  const U={uTime:{value:0},uAssemble:{value:RM?1:0},uSize:{value:26*dpr},uGlint:{value:-9},uShine:{value:99},uHead:{value:new THREE.Vector2()},uLight:{value:new THREE.Vector3(-1.4,1.2,1.6)},uRingCenter:{value:tgt.clone()},uRingRadius:{value:1},uInk:{value:new THREE.Color('#c8d6ea')},uTech:{value:new THREE.Color('#3dd68c')},uCream:{value:new THREE.Color('#eef3fb')}};
+  const mat=o=>new THREE.ShaderMaterial({...o,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+  const bust=new THREE.Points(G,mat({uniforms:U,vertexShader:VS,fragmentShader:FS}));bust.frustumCulled=false;scene.add(bust);
+  const LU={uOn:{value:RM?1:0},uSize:{value:dpr}},LG=new THREE.BufferGeometry();LG.setAttribute('position',new THREE.BufferAttribute(new Float32Array(3),3));
+  const light=new THREE.Points(LG,mat({uniforms:LU,vertexShader:LVS,fragmentShader:LFS}));light.frustumCulled=false;scene.add(light);
+  const dp=new Float32Array(2700),dr=new Float32Array(900);for(let i=0;i<900;i++){dp.set([Math.random()*18-9,Math.random()*12-6,Math.random()*8-6],i*3);dr[i]=Math.random()}
+  const DG=new THREE.BufferGeometry();DG.setAttribute('position',new THREE.BufferAttribute(dp,3));DG.setAttribute('aRand',new THREE.BufferAttribute(dr,1));
+  const DU={uTime:U.uTime,uSize:{value:dpr},uOn:{value:RM?1:0},uInk:U.uInk};const dust=new THREE.Points(DG,mat({uniforms:DU,vertexShader:DVS,fragmentShader:DFS}));dust.frustumCulled=false;scene.add(dust);
+  function resize(){const w=hero.clientWidth,h=hero.clientHeight,asp=w/h;renderer.setSize(w,h,false);cam.aspect=asp;const d=Math.max(2.35/T15,1.7/(T15*asp));cam.position.set(0,-.15,d);cam.lookAt(tgt);cam.updateProjectionMatrix();U.uRingRadius.value=92*2*d*T15/h}
+  resize();new ResizeObserver(resize).observe(hero);
+  setProg(1);if(!RM)await sleep(380);
+  // pointer
+  const ndc=new THREE.Vector2(),lt=new THREE.Vector3(),head=new THREE.Vector2();let hasP=false,lastTouch=0;
+  const onP=e=>{const r=hero.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom){hasP=false;return}ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);hasP=true;if(e.pointerType==='touch')lastTouch=performance.now()};
+  hero.addEventListener('pointermove',onP);hero.addEventListener('pointerdown',onP);hero.addEventListener('pointerleave',()=>hasP=false);
+  const t0=performance.now();let last=t0,ready=false,visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)last=performance.now()}).observe(hero);const ez=(dt,r)=>1-Math.exp(-dt*r),v=new THREE.Vector3();
+  function frame(now){requestAnimationFrame(frame);if(!visible)return;const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
+    if(!RM){U.uTime.value=t;U.uAssemble.value=Math.min(1,t/2.6)}
+    if(!ready&&U.uAssemble.value>.55){ready=true;hero.dataset.phase='ready'}
+    if(!RM){LU.uOn.value+=(Math.min(1,1.6*U.uAssemble.value)-LU.uOn.value)*ez(dt,4);DU.uOn.value+=(1-DU.uOn.value)*ez(dt,.8);
+      if(t>2.34&&t<4.54){const s=(t-2.34)/2.2;U.uShine.value=2.8-(1-(1-s)**2)*7.4}else U.uShine.value=99;
+      const gt=t-4.6;if(gt>=0&&gt%4.2<.9){const f=(gt%4.2)/.9;U.uGlint.value=(D.gx0-.15)+(D.gx1-D.gx0+.3)*f}else U.uGlint.value=-9}
+    const touchStale=lastTouch&&now-lastTouch>1500,active=hasP&&!touchStale;let ht;
+    if(active){v.set(ndc.x,ndc.y,.5).unproject(cam).sub(cam.position).normalize();const k=(2.6-cam.position.z)/v.z;lt.copy(cam.position).addScaledVector(v,k);ht=[.5*ndc.x,.18*ndc.y];
+      if(RM)U.uLight.value.copy(lt);else U.uLight.value.lerp(lt,ez(dt,5));if(!RM)head.lerp(new THREE.Vector2(...ht),ez(dt,3))}
+    else{lt.set(1.9*Math.sin(.45*t),.5+.8*Math.cos(.33*t),2.6);if(RM)U.uLight.value.copy(lt);else{U.uLight.value.lerp(lt,ez(dt,5));head.lerp(new THREE.Vector2(.35*Math.sin(.45*t),.12*Math.cos(.33*t)),ez(dt,1.5))}}
+    U.uHead.value.set(head.x,-head.y);LG.attributes.position.array.set([U.uLight.value.x,U.uLight.value.y,U.uLight.value.z]);LG.attributes.position.needsUpdate=true;
+    renderer.render(scene,cam)}
+  requestAnimationFrame(frame);
+}
+main().catch(e=>{console.error(e);countEl.textContent='Could not load';countEl.style.fontSize='22px';labEl.textContent='Refresh to try again'});
 </script>
 </body>
 </html>
