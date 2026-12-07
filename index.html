@@ -1,210 +1,200 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0a111b">
-  <meta name="description" content="Ganesh Reddy — cybersecurity engineer, security automation builder, and information security Ph.D. researcher. Explore my projects, experience, and writing.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Ganesh Reddy | Cybersecurity Engineer">
-  <meta property="og:description" content="Security engineering, practical research, and systems built to earn trust.">
-  <meta property="og:url" content="https://ganeshredd.github.io/">
-  <title>Ganesh Reddy — Cybersecurity Engineer & Researcher</title>
-  <link rel="canonical" href="https://ganeshredd.github.io/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230b1420'/%3E%3Ctext x='50%25' y='55%25' font-size='28' font-family='Arial' font-weight='bold' fill='%23c2f36b' text-anchor='middle' dominant-baseline='middle'%3EGR%3C/text%3E%3C/svg%3E">
-  <style>
-  :root{--bg:#0a111b;--panel:#111d2a;--panel2:#152332;--line:#283849;--text:#edf4fa;--sub:#a5b6c5;--quiet:#73899e;--accent:#c5f47a;--white:#fff;--light:#f3f5f1;--dark:#10202c;--max:1180px}
-  *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{margin:0;font:16px/1.65 'DM Sans',system-ui,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}button{font:inherit}img{max-width:100%;display:block}
-  h1,h2,h3,h4,p{margin-top:0}h1,h2,h3,h4{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.12;letter-spacing:-.035em}
-  h2{font-size:clamp(2rem,4.2vw,3.4rem)}p{color:var(--sub)}
-  .wrap{width:min(var(--max),calc(100% - 52px));margin-inline:auto}
-  .skip{position:absolute;z-index:100;top:-100px;left:16px;background:var(--accent);color:var(--dark);padding:10px 16px;border-radius:8px}.skip:focus{top:10px}
-  :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-  .topbar{position:sticky;top:0;z-index:30;backdrop-filter:blur(22px);background:rgba(10,17,27,.9);border-bottom:1px solid rgba(141,166,185,.16)}
-  .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}
-  .brand{display:flex;align-items:center;gap:11px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.045em;white-space:nowrap}
-  .brandmark{display:grid;place-items:center;background:var(--accent);color:#14201b;border-radius:11px;width:39px;height:39px;font-size:15px;font-weight:700;letter-spacing:-.06em}
-  .navlinks{display:flex;align-items:center;gap:30px}.navlinks a{font-size:13px;color:#bdcad6;font-weight:700;transition:color .2s}.navlinks a:hover,.navlinks a.active{color:var(--accent)}
-  .navcta{border:1px solid #5b7555;border-radius:100px;padding:11px 17px;color:var(--accent)!important;white-space:nowrap}
-  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:7px 11px;cursor:pointer}
-  .hero{position:relative;overflow:hidden;padding:100px 0 106px;background:radial-gradient(ellipse at 83% 15%,rgba(57,89,107,.23),transparent 41%),linear-gradient(180deg,#0e1926 0%,#0a111b 100%)}
-  .hero:before{content:"";position:absolute;inset:0;opacity:.19;pointer-events:none;background-image:linear-gradient(to right,transparent 98%,#607181 99%),linear-gradient(to bottom,transparent 98%,#607181 99%);background-size:78px 78px;mask-image:linear-gradient(to right,transparent 20%,black 100%)}
-  .hero-grid{display:grid;grid-template-columns:1.09fr .91fr;gap:60px;align-items:center;position:relative}
-  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:26px}
-  .eyebrow:before{content:"";height:7px;width:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 5px rgba(197,244,122,.11)}
-  h1{font-size:clamp(3.5rem,6.9vw,6.5rem);max-width:740px;margin-bottom:27px;font-weight:700}
-  h1 em{font-style:normal;color:var(--accent)}
-  .intro{font-size:clamp(16px,1.7vw,19px);line-height:1.7;max-width:560px;margin-bottom:32px}
-  .hero-actions,.contact-actions{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:13px;border-radius:9px;min-height:48px;padding:12px 20px;font-weight:700;font-size:13px;transition:transform .2s,background .2s,border-color .2s;white-space:nowrap;border:1px solid transparent}
-  .btn:hover{transform:translateY(-3px)}.btn-primary{color:#16210f;background:var(--accent)}.btn-primary:hover{background:#d8ffa1}
-  .btn-outline{border-color:#46596c;color:var(--text);background:rgba(15,29,42,.4)}.btn-outline:hover{border-color:var(--accent)}
-  .hero-bottom{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:54px;color:#9aabb9;font-size:12px}
-  .hero-bottom span{display:flex;align-items:center;gap:8px}.dot{height:5px;width:5px;background:var(--accent);border-radius:50%;display:inline-block}
-  .visual{position:relative;padding:18px 14px 0 16px}
-  .portrait-frame{position:relative;overflow:hidden;isolation:isolate;max-width:435px;margin-left:auto;aspect-ratio:4/4.9;border-radius:210px 210px 24px 24px;background:linear-gradient(140deg,#344d60,#132432 72%);border:1px solid #526879;box-shadow:0 36px 85px #01060b80}
-  .portrait-frame:before{content:"";position:absolute;inset:10% -10% auto;height:90%;border:1px solid rgba(197,244,122,.2);border-radius:50%;z-index:-1}
-  .portrait-frame img{width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:contrast(1.04)}
-  .photo-caption{position:absolute;bottom:-17px;right:-18px;z-index:3;border:1px solid #456078;padding:13px 19px;border-radius:10px;background:#162a3ae8;box-shadow:0 15px 40px #0006;font-size:12px;line-height:1.3}
-  .photo-caption strong{display:block;color:var(--accent);font-family:'Space Grotesk';font-size:15px}.photo-caption span{color:#bdced9}
-  .decor{position:absolute;top:3%;left:0;border:1px solid #365368;border-radius:11px;padding:11px 13px;color:#bfccd7;background:rgba(17,31,44,.88);font-size:11px;letter-spacing:.04em}
-  .decor b{color:var(--accent);font-weight:600}
-  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#101c29}
-  .strip-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:26px 0}
-  .strip-item{border-right:1px solid var(--line);padding:0 22px}.strip-item:first-child{padding-left:0}.strip-item:last-child{border:none}
-  .strip-item strong{display:block;font:700 15px 'Space Grotesk',sans-serif;margin-bottom:3px}.strip-item span{color:var(--quiet);font-size:12px}
-  .section{padding:105px 0}.section-head{display:flex;justify-content:space-between;gap:26px;align-items:end;margin-bottom:43px}
-  .section-head p{max-width:440px;margin:0}.label{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.17em;text-transform:uppercase;margin-bottom:16px}
-  .section-head h2{margin-bottom:0}.small-link{color:var(--accent);font-weight:700;font-size:13px;white-space:nowrap}.small-link:hover{text-decoration:underline}
-  .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-  .project-card{display:flex;flex-direction:column;min-height:450px;border:1px solid var(--line);background:var(--panel);border-radius:17px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
-  .project-card:hover{transform:translateY(-6px);border-color:#75905c;box-shadow:0 20px 45px #0004}
-  .project-art{height:181px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-  .project-art:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:24px 24px}
-  .art-civic{background:radial-gradient(circle at 50% 50%,#2a606c,#142b3b 70%)}.art-security{background:radial-gradient(circle at 50% 30%,#304a45,#172b32 72%)}.art-code{background:radial-gradient(circle at 50% 45%,#394865,#1a283b 70%)}
-  .art-glyph{position:relative;width:105px;height:105px;display:grid;place-items:center;border:1px solid #9ddfa977;border-radius:29px;background:#ffffff0b;color:#d7f7df}
-  .art-glyph svg{width:54px;height:54px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
-  .project-card-body{padding:25px;display:flex;flex-direction:column;flex:1}
-  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}.tag{font-size:10px;color:#c4d8cb;border:1px solid #344d4b;border-radius:4px;padding:4px 8px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
-  .project-card h3{font-size:24px;margin-bottom:12px}.project-card p{font-size:14px;line-height:1.7;margin-bottom:22px}
-  .project-link{margin-top:auto;color:var(--accent);font-size:13px;font-weight:700}
-  .about-area{background:var(--light);color:var(--dark)}.about-area p{color:#4a5c65}.about-area .label{color:#4b8060}
-  .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px}.about-grid h2{margin-bottom:22px}
-  .about-copy{font-size:17px;line-height:1.85}.about-copy p{margin-bottom:17px}
-  .credential-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:29px}
-  .credential{padding:18px 19px;background:white;border:1px solid #dce4e1;border-radius:12px}.credential strong{font-size:14px;display:block;margin-bottom:4px}.credential span{font-size:12px;color:#5a6e75}
-  .exp-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
-  .exp-left p{max-width:340px}.exp-list{border-top:1px solid var(--line)}
-  .exp-row{display:grid;grid-template-columns:130px 1fr;gap:20px;border-bottom:1px solid var(--line);padding:24px 0}
-  .exp-row time{font-size:12px;color:var(--quiet)}.exp-row h3{font-size:19px;letter-spacing:-.02em;margin:0 0 5px}.exp-row p{font-size:13px;line-height:1.7;margin:0}.company{color:var(--accent);font-size:12px;margin:0 0 9px;display:block}
-  .expertise{margin-top:77px;border-top:1px solid var(--line);padding-top:35px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-  .expertise h4{font-size:16px;margin-bottom:13px}.expertise p{font-size:13px;line-height:1.8;margin:0}
-  .writing-section{background:#101b28}
-  .writing-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .writing-card{border:1px solid var(--line);background:#152333;border-radius:15px;padding:29px;display:flex;flex-direction:column;min-height:265px;transition:border-color .2s}
-  .writing-card:hover{border-color:var(--accent)}.writing-card small{font-size:11px;color:var(--accent);letter-spacing:.12em;text-transform:uppercase}
-  .writing-card h3{font-size:23px;margin:20px 0 12px}.writing-card p{font-size:14px;line-height:1.7}.writing-card .project-link{margin-top:auto}
-  .contact{background:var(--accent);color:#112219;padding:89px 0}
-  .contact-grid{display:flex;justify-content:space-between;align-items:center;gap:40px}.contact .label{color:#3f6340}.contact h2{font-size:clamp(2.2rem,4.5vw,3.8rem);margin-bottom:13px;max-width:670px}.contact p{color:#365143;max-width:600px;margin-bottom:0}
-  .contact .btn{background:#12231e;color:var(--white);border-color:#12231e}.contact .btn:hover{background:#273c34}.contact .btn-alt{background:transparent;color:#14271c;border-color:#7e9a61}
-  footer{background:#080e16;padding:32px 0;color:var(--quiet);font-size:12px}
-  .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}
-  .footer-links{display:flex;gap:19px;flex-wrap:wrap}.footer-links a:hover{color:var(--accent)}
-  @media(max-width:950px){.hero-grid{gap:30px}.hero{padding:70px 0}.project-grid{grid-template-columns:repeat(2,1fr)}.project-card:last-child{grid-column:1/-1;min-height:380px}.about-grid,.exp-layout{gap:35px}.expertise{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:720px){.wrap{width:min(var(--max),calc(100% - 36px))}.nav{height:68px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:18px;background:#0c1824;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:13px}.navcta{text-align:center;margin-top:8px}.hero{padding:58px 0 65px}.hero-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(3.4rem,11.4vw,5.5rem)}.visual{max-width:410px;width:90%;margin:25px auto 0}.portrait-frame{margin:auto}.photo-caption{right:0}.decor{left:-10px}.hero-bottom{margin-top:30px}.strip-inner{grid-template-columns:repeat(2,1fr)}.strip-item{border:0;padding:8px 0}.section{padding:72px 0}.section-head{align-items:start;flex-direction:column;gap:15px}.project-grid,.writing-grid,.about-grid,.exp-layout{grid-template-columns:1fr}.project-card:last-child{grid-column:auto}.project-card{min-height:400px}.expertise{margin-top:48px}.contact-grid{flex-direction:column;align-items:start}.contact{padding:68px 0}}
-  @media(max-width:460px){.credential-grid,.expertise{grid-template-columns:1fr}.exp-row{grid-template-columns:1fr;gap:6px}.hero h1{font-size:clamp(2.9rem,12vw,4rem)}.hero-actions .btn{width:100%}.hero-bottom{gap:12px}.section-head h2{font-size:2.1rem}.project-card h3{font-size:21px}}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071317">
+<meta name="description" content="Ganesh Reddy — cybersecurity engineer, security automation builder and Information Security Ph.D. researcher. Explore security projects, experience, and research.">
+<meta property="og:title" content="Ganesh Reddy | Cybersecurity Engineer">
+<meta property="og:description" content="Building resilient systems. Finding what matters. Engineering trust.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ganeshredd.github.io/">
+<title>Ganesh Reddy — Cybersecurity Engineer & Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2024'/%3E%3Ctext x='32' y='43' font-size='29' font-family='Arial' font-weight='bold' fill='%2337e5bb' text-anchor='middle'%3EGR%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#071317;--surface:#0d2025;--panel:#11272c;--muted:#9aafb4;--text:#ebf8f6;--line:#274146;--mint:#3debc1;--mint2:#81fddc;--chip:#15353a;--shadow:#0008}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 'DM Sans',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.035em;line-height:1.13}
+p{color:var(--muted)}img{display:block;max-width:100%}
+.container{width:min(1200px,calc(100% - 60px));margin:auto}
+:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+.skip{position:absolute;left:20px;top:-90px;z-index:100;padding:12px 16px;background:var(--mint);color:var(--bg);border-radius:8px}.skip:focus{top:10px}
+.site-header{position:sticky;top:0;z-index:50;border-bottom:1px solid #37565b77;background:#071317ee;backdrop-filter:blur(20px)}
+.header-content{height:77px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px 'Space Grotesk',sans-serif;letter-spacing:-.045em;white-space:nowrap}
+.brand svg{width:32px;color:var(--mint)}
+.brand span{color:var(--mint)}
+.navlinks{display:flex;align-items:center;gap:30px}
+.navlinks a{font-weight:700;font-size:13px;color:#b3c7c9;transition:color .2s}
+.navlinks a:hover,.navlinks a[aria-current="location"]{color:var(--mint)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.resume-btn{border:1px solid var(--mint);color:var(--mint);padding:10px 17px;border-radius:10px;font-size:12px;font-weight:800;white-space:nowrap;display:inline-flex;gap:9px;align-items:center;transition:background .2s}
+.resume-btn:hover{background:#2be6b01c}
+.menu-button{display:none;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);padding:8px 12px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 57% 80% at 70% 52%,#0c5a5080 0%,transparent 65%),linear-gradient(120deg,#071317,#09262a 70%,#071317)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(#4ef7cc09 1px,transparent 1px),linear-gradient(90deg,#4ef7cc09 1px,transparent 1px);background-size:66px 66px;mask-image:linear-gradient(90deg,transparent 10%,black 90%)}
+.hero:after{content:"";position:absolute;width:600px;height:600px;right:-190px;top:30px;border:1px solid #38f2c139;border-radius:50%;box-shadow:0 0 0 80px #39e6bc06,0 0 0 160px #39e6bc05;z-index:-1;pointer-events:none}
+.hero-inner{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center}
+.hero-copy{padding:80px 0}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;margin-bottom:22px}
+.eyebrow:after{content:"";width:54px;height:1px;background:var(--mint)}
+.hero h1{font-size:clamp(3.5rem,6.1vw,5.8rem);line-height:1.03;max-width:720px;margin-bottom:20px}
+.hero h1 span{color:var(--mint)}
+.hero-role{font:600 clamp(16px,2vw,21px)/1.42 'Space Grotesk',sans-serif;max-width:630px;margin-bottom:21px;color:#d4e9e8}
+.hero-intro{font-size:15px;line-height:1.85;max-width:575px;margin-bottom:29px}
+.buttons{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid transparent;border-radius:10px;min-height:48px;padding:12px 19px;font-weight:800;font-size:13px;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:var(--mint);color:#062222;box-shadow:0 9px 28px #23eac11b}
+.btn-primary:hover{background:#82f9db}
+.btn-secondary{background:#0b2226;color:var(--text);border-color:#53817c}
+.btn-secondary:hover{border-color:var(--mint)}
+.hero-meta{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:29px;color:#afc6c5;font-size:12px}
+.hero-meta span{display:flex;gap:8px;align-items:center}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 15px var(--mint)}
+.hero-visual{align-self:stretch;position:relative;display:flex;align-items:end;justify-content:center;min-height:530px}
+.portrait-glow{position:absolute;width:500px;height:500px;bottom:0;left:50%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#14eeb13c,transparent 68%);filter:blur(7px)}
+.portrait-rings{position:absolute;bottom:95px;left:50%;transform:translateX(-50%);width:min(450px,100%);aspect-ratio:1;border:1px solid #4aeeb67d;border-radius:50%;box-shadow:0 0 26px #29eab638,0 0 0 37px #19e5a209,0 0 0 74px #19e5a205}
+.portrait{position:relative;width:min(470px,100%);aspect-ratio:1/1.14;display:flex;align-items:end;justify-content:center;overflow:hidden;mask-image:linear-gradient(black 82%,transparent 100%);border-radius:47% 47% 6% 6%}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:drop-shadow(0 0 35px #0005)}
+.float-card{position:absolute;right:0;bottom:76px;z-index:4;background:#0b252be8;border:1px solid #3e8072;border-radius:12px;padding:14px 18px;box-shadow:0 12px 35px #0008}
+.float-card b{display:block;color:var(--mint);font-family:'Space Grotesk',sans-serif;font-size:14px}.float-card small{color:#b2cac9}
+.orbit-label{position:absolute;left:8px;top:23%;z-index:3;background:#0c272bd9;border:1px solid #2e6660;border-radius:8px;padding:10px 14px;font:600 10px 'Space Grotesk',sans-serif;color:var(--mint);letter-spacing:.12em}
+.focus-bar{background:#0c2024;border-bottom:1px solid var(--line)}
+.focus-items{display:grid;grid-template-columns:repeat(4,1fr)}
+.focus-item{padding:23px 27px;border-right:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.focus-item:first-child{padding-left:0}.focus-item:last-child{border-right:0}
+.focus-icon{flex-shrink:0;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;border:1px solid #307e6d;background:#0a413944;color:var(--mint);font:700 18px 'Space Grotesk'}
+.focus-item strong{display:block;font:700 14px 'Space Grotesk';white-space:nowrap}
+.focus-item span:last-child{display:block;font-size:11px;color:var(--muted)}
+.section{padding:94px 0}
+.section-title{margin-bottom:34px;display:flex;align-items:end;justify-content:space-between;gap:25px}
+.section-title h2{font-size:clamp(28px,3.5vw,42px)}
+.section-title h2 span{color:var(--mint)}
+.section-title p{max-width:420px;margin-top:10px;font-size:14px}
+.kicker{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;margin-bottom:13px}
+.link-text{color:var(--mint);font-size:13px;font-weight:800;white-space:nowrap}
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.project{border:1px solid #2b5153;border-radius:15px;overflow:hidden;background:linear-gradient(160deg,#102b2e,#0b1d22);display:flex;flex-direction:column;min-height:355px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.project:hover{transform:translateY(-5px);border-color:var(--mint);box-shadow:0 22px 40px #0005}
+.project-top{padding:22px 23px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.project-icon{width:47px;height:47px;border:1px solid #288a78;background:#11483e;border-radius:11px;display:grid;place-items:center;color:var(--mint)}
+.project-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.project-type{color:#b3e9dd;border:1px solid #30675e;border-radius:99px;padding:4px 10px;font-size:10px}
+.project-content{padding:20px 23px 22px;flex:1;display:flex;flex-direction:column}
+.project h3{font-size:22px;margin-bottom:10px}
+.project p{font-size:13px;line-height:1.7}
+.skills-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:22px}
+.skills-tags span{font-size:11px;color:#bdd1cf;padding:5px 9px;border:1px solid var(--line);background:var(--chip);border-radius:6px}
+.project-link{display:flex;align-items:center;justify-content:space-between;color:var(--mint);font-size:13px;font-weight:800;margin-top:16px}
+.experience-layout{display:grid;grid-template-columns:1fr 1fr;gap:23px}
+.experience-panel,.tool-panel{border:1px solid #315254;background:linear-gradient(155deg,#10252b,#0b1c21);border-radius:16px;padding:30px}
+.panel-title{display:flex;align-items:center;gap:13px;margin-bottom:26px;font-size:22px}
+.panel-title svg{width:25px;height:25px;stroke:var(--mint);stroke-width:1.8;fill:none}
+.timeline{border-left:2px solid #27645a;margin-left:8px;padding-left:25px}
+.job{position:relative;padding-bottom:23px}
+.job:last-child{padding-bottom:0}
+.job:before{content:"";position:absolute;left:-34px;top:5px;width:15px;height:15px;background:var(--mint);border:4px solid #10332e;border-radius:50%;box-shadow:0 0 0 2px var(--mint)}
+.job h3{font-size:17px}.job-company{color:var(--mint);font-size:12px;margin:4px 0}
+.job-date{color:#8ca5a9;font-size:11px}
+.job p{font-size:12px;margin-top:7px}
+.tool-group{display:grid;grid-template-columns:145px 1fr;gap:10px;padding:15px 0;border-bottom:1px solid #29444a}
+.tool-group:last-child{border-bottom:0}
+.tool-group strong{font-size:13px}.tool-pills{display:flex;flex-wrap:wrap;gap:7px}
+.tool-pills span{font-size:11px;padding:5px 9px;border:1px solid #31535a;border-radius:99px;color:#c9dbdb;background:#183039}
+.about-section{background:linear-gradient(130deg,#0d2527,#0b1a20)}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.about-grid h2{font-size:clamp(32px,4vw,48px);margin-bottom:18px}
+.about-grid h2 span{color:var(--mint)}
+.about-grid p{margin-bottom:14px;font-size:15px}
+.about-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.about-stat{border:1px solid #366057;border-radius:10px;padding:16px;background:#14312e}
+.about-stat strong{font-size:14px;display:block}.about-stat span{font-size:12px;color:var(--muted)}
+.about-art{min-height:355px;display:grid;place-items:center;position:relative}
+.shield-visual{width:min(320px,80%);aspect-ratio:1;border-radius:50%;border:1px solid #37d8b26b;box-shadow:0 0 0 40px #17dd9b0a,0 0 0 80px #17dd9b06,inset 0 0 80px #17dd9b18;display:grid;place-items:center}
+.shield-visual svg{width:46%;stroke:var(--mint);stroke-width:1.5;fill:none;filter:drop-shadow(0 0 25px #45eeaf70)}
+.art-chip{position:absolute;border:1px solid #39665f;background:#102e2d;color:#caf8e8;padding:9px 12px;border-radius:8px;font-size:11px}
+.art-chip.first{top:13%;left:0}.art-chip.second{right:0;bottom:14%}
+.writing-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.article-link{display:block;border:1px solid var(--line);border-radius:14px;background:#102329;padding:25px;transition:border-color .2s}
+.article-link:hover{border-color:var(--mint)}
+.article-link small{color:var(--mint);font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:11px}
+.article-link h3{font-size:22px;margin:16px 0 10px}.article-link p{font-size:13px}.article-link .link-text{display:inline-block;margin-top:18px}
+.contact-section{padding:64px 0 80px}
+.contact-card{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:42px;border-radius:17px;border:1px solid #38876e;background:radial-gradient(ellipse at left,#0f5142,#102329 70%)}
+.contact-card h2{font-size:clamp(29px,3.5vw,41px);margin-bottom:9px}
+.contact-card h2 span{color:var(--mint)}.contact-card p{max-width:600px;font-size:14px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#8b9fa2;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.footer-links{display:flex;gap:20px}.footer-links a:hover{color:var(--mint)}
+@media(max-width:1020px){.navlinks{gap:16px}.hero-inner{min-height:610px}.focus-item{padding:20px 15px}.focus-item strong{font-size:12px}.tool-group{grid-template-columns:1fr}.about-grid{gap:40px}}
+@media(max-width:780px){.container{width:min(1200px,calc(100% - 36px))}.header-content{height:67px}.menu-button{display:block}.navlinks{display:none;position:absolute;top:67px;left:0;right:0;background:#071b20;padding:12px 18px 18px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line);gap:0}.navlinks.open{display:flex}.navlinks a{padding:12px}.header-actions{margin-left:auto}.resume-btn{padding:8px 11px}.hero-inner{grid-template-columns:1fr;gap:0}.hero-copy{padding:58px 0 12px}.hero h1{font-size:clamp(3.5rem,10vw,5rem)}.hero-visual{min-height:420px;max-width:530px;width:100%;margin:auto}.portrait{height:430px;width:390px}.portrait-rings{width:370px;bottom:35px}.hero:after{right:-230px}.focus-items{grid-template-columns:repeat(2,1fr)}.focus-item:nth-child(2){border-right:none}.focus-item:nth-child(-n+2){border-bottom:1px solid var(--line)}.project-grid,.experience-layout,.about-grid,.writing-grid{grid-template-columns:1fr}.section{padding:68px 0}.project{min-height:285px}.about-art{min-height:300px}.contact-card{flex-direction:column;align-items:flex-start}}
+@media(max-width:500px){.brand{font-size:17px}.brand svg{width:27px}.resume-btn{font-size:0;padding:9px 11px}.resume-btn svg{width:20px}.hero h1{font-size:clamp(3.05rem,13vw,4rem)}.hero-role{font-size:17px}.hero-visual{min-height:350px}.portrait{width:300px;height:350px}.portrait-rings{width:290px;bottom:22px}.orbit-label{left:0;top:10%}.float-card{right:0;bottom:18px}.focus-item{gap:7px;padding:17px 9px}.focus-icon{width:30px;height:30px;font-size:14px}.focus-item strong{font-size:11px}.focus-item span:last-child{font-size:10px}.section-title{align-items:flex-start;flex-direction:column}.experience-panel,.tool-panel{padding:23px 18px}.contact-card{padding:27px}.about-stats{grid-template-columns:1fr}.footer-inner{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header class="topbar">
-  <div class="wrap nav">
-    <a class="brand" href="#home" aria-label="Ganesh Reddy homepage"><span class="brandmark">GR</span>GANESH REDDY<span style="color:var(--accent)">.</span></a>
-    <button class="menu-btn" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
-    <nav class="navlinks" id="navLinks" aria-label="Main navigation">
-      <a href="#work">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#contact" class="navcta">Let's connect ↗</a>
-    </nav>
-  </div>
-</header>
+<header class="site-header"><div class="container header-content">
+<a class="brand" href="#home" aria-label="Ganesh Reddy home"><svg viewBox="0 0 32 38" fill="none" aria-hidden="true"><path d="M16 2 29 7v11c0 9-5 15-13 19C8 33 3 27 3 18V7L16 2Z" stroke="currentColor" stroke-width="2.4"/><path d="m10 18 4 4 8-9" stroke="currentColor" stroke-width="2.4"/></svg>Ganesh <span>Reddy</span></a>
+<nav class="navlinks" id="navigation" aria-label="Main navigation"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="header-actions"><a class="resume-btn" href="https://ganeshredd.github.io/ganesh_portfolio/Venkataganesh_Reddy_Resume.pdf" download aria-label="Download resume"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Download Resume</a><button class="menu-button" type="button" id="menuBtn" aria-expanded="false" aria-controls="navigation" aria-label="Open menu">☰</button></div>
+</div></header>
 <main id="main">
-<section id="home" class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">Cybersecurity engineering / applied research</div>
-      <h1>Building more <em>trustworthy</em> systems.</h1>
-      <p class="intro">I'm <strong style="color:#fff">Ganesh Reddy</strong> — a cybersecurity engineer working across security operations, vulnerability management, identity security, and automation. I turn messy security problems into practical, evidence-backed solutions.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/in/ganesh-reddy34/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="hero-bottom"><span><i class="dot"></i>Tampa, Florida</span><span><i class="dot"></i>Information Security Ph.D. studies</span><span><i class="dot"></i>Open to opportunities</span></div>
-    </div>
-    <div class="visual">
-      <div class="decor"><b>●</b> PEOPLE + SECURITY + SYSTEMS</div>
-      <div class="portrait-frame">
-        <img src="https://ganeshredd.github.io/ganesh_portfolio/portrait-cut.webp" alt="Portrait of Ganesh Reddy" width="430" height="530" decoding="async" fetchpriority="high">
-      </div>
-      <div class="photo-caption"><strong>Ganesh Reddy</strong><span>Security engineer & researcher</span></div>
-    </div>
-  </div>
-</section>
-<div class="strip" aria-label="Areas of focus"><div class="wrap strip-inner">
-  <div class="strip-item"><strong>Threat detection</strong><span>SIEM · Incident response</span></div>
-  <div class="strip-item"><strong>Vulnerability management</strong><span>Assessment · Remediation</span></div>
-  <div class="strip-item"><strong>Identity & cloud security</strong><span>IAM · Zero Trust</span></div>
-  <div class="strip-item"><strong>Security automation</strong><span>Python · Applied research</span></div>
+<section class="hero" id="home"><div class="container hero-inner">
+<div class="hero-copy"><div class="eyebrow">Cybersecurity portfolio</div>
+<h1>Ganesh <span>Reddy.</span></h1>
+<div class="hero-role">Cybersecurity Engineering <span style="color:var(--mint)">/</span> Threat Detection <span style="color:var(--mint)">/</span> Cloud & Identity Security</div>
+<p class="hero-intro">I build practical solutions for security problems—from vulnerability validation and SIEM investigations to Python automation and research in digital trust. My goal is simple: make systems more resilient, observable, and secure.</p>
+<div class="buttons"><a class="btn btn-primary" href="#projects">Explore My Work ↗</a><a class="btn btn-secondary" href="https://github.com/Ganeshredd" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+<div class="hero-meta"><span><i class="live-dot"></i>Tampa, Florida</span><span>Ph.D. Research · Information Security</span><span>Open to cybersecurity opportunities</span></div>
+</div>
+<div class="hero-visual"><div class="portrait-glow"></div><div class="portrait-rings"></div><div class="orbit-label">SECURE BY DESIGN</div><div class="portrait"><img src="assets/ganesh-portrait.svg" width="280" height="280" alt="Professional portrait of Ganesh Reddy" fetchpriority="high"></div><div class="float-card"><b>Security & research</b><small>Engineering trust through evidence</small></div></div>
+</div></section>
+<div class="focus-bar"><div class="container focus-items">
+<div class="focus-item"><div class="focus-icon">◎</div><div><strong>Threat detection</strong><span>Monitoring · Response</span></div></div>
+<div class="focus-item"><div class="focus-icon">◇</div><div><strong>Vulnerability management</strong><span>Validation · Remediation</span></div></div>
+<div class="focus-item"><div class="focus-icon">⌘</div><div><strong>Cloud & IAM</strong><span>Access · Zero Trust</span></div></div>
+<div class="focus-item"><div class="focus-icon">&lt;/&gt;</div><div><strong>Python automation</strong><span>Tooling · Open source</span></div></div>
 </div></div>
-<section class="section" id="work">
-  <div class="wrap">
-    <div class="section-head"><div><div class="label">01 / Selected work</div><h2>Projects with a purpose.</h2></div><p>Security work is most useful when you can show the evidence. Here's where I'm applying that principle to real technical problems.</p></div>
-    <div class="project-grid">
-      <a class="project-card" href="post-civic311.html">
-        <div class="project-art art-civic"><div class="art-glyph"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 49V18l19-9 19 9v31M22 24h7m6 0h7M22 33h7m6 0h7M27 49V39h10v10M7 49h50"/><path d="m43 12 6 3-3 6"/></svg></div></div>
-        <div class="project-card-body"><div class="tags"><span class="tag">Research</span><span class="tag">Data verification</span></div><h3>Civic311</h3><p>Investigating whether municipal service-request closures match supporting work-order records, with reproducible evidence checks.</p><span class="project-link">Read project story ↗</span></div>
-      </a>
-      <a class="project-card" href="post-scan-validation.html">
-        <div class="project-art art-security"><div class="art-glyph"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 51 14v15c0 13-8 22-19 29C21 51 13 42 13 29V14L32 6Z"/><path d="m22 32 7 7 14-16"/></svg></div></div>
-        <div class="project-card-body"><div class="tags"><span class="tag">Vulnerability management</span><span class="tag">Security operations</span></div><h3>From scan to verified finding</h3><p>A practical workflow for validating scanner output, reducing false positives, prioritizing risk, and confirming remediation.</p><span class="project-link">Explore the approach ↗</span></div>
-      </a>
-      <a class="project-card" href="https://github.com/Ganeshredd" target="_blank" rel="noopener noreferrer">
-        <div class="project-art art-code"><div class="art-glyph"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="12" width="46" height="40" rx="5"/><path d="m24 25-7 7 7 7m16-14 7 7-7 7M36 21l-8 22"/></svg></div></div>
-        <div class="project-card-body"><div class="tags"><span class="tag">Python</span><span class="tag">Open source</span></div><h3>Security engineering lab</h3><p>Source code, experiments, and contributions spanning Python tooling, security analysis, and software engineering.</p><span class="project-link">View GitHub ↗</span></div>
-      </a>
-    </div>
-  </div>
-</section>
-<section class="section about-area" id="about">
-  <div class="wrap about-grid">
-    <div><div class="label">02 / A little about me</div><h2>Curiosity meets discipline.</h2><p>Good security isn't just finding alerts. It's understanding what happened, why it matters, and what actually fixes it.</p></div>
-    <div><div class="about-copy"><p>My background spans financial services, healthcare, and enterprise IT. I've worked with SIEM platforms, vulnerability assessment, access controls, and incident response — often using Python and automation to make repetitive checks more reliable.</p><p>I'm pursuing a Ph.D. in Information Technology with a focus on Information Security at the University of the Cumberlands, following a master's degree in Cybersecurity from the University of South Florida.</p><p>I care about the intersection of practical security engineering and research: zero trust, digital trust, threat detection, and tools that make complex systems easier to verify.</p></div>
-      <div class="credential-grid"><div class="credential"><strong>University of South Florida</strong><span>M.S. Cybersecurity</span></div><div class="credential"><strong>University of the Cumberlands</strong><span>Ph.D. Information Technology · Information Security focus</span></div></div>
-    </div>
-  </div>
-</section>
-<section class="section" id="experience">
-  <div class="wrap">
-    <div class="exp-layout"><div class="exp-left"><div class="label">03 / Experience</div><h2>Work that connects the dots.</h2><p>Security operations, engineering, and automation across industries where reliability matters.</p><a class="small-link" href="https://www.linkedin.com/in/ganesh-reddy34/" target="_blank" rel="noopener noreferrer">Full experience on LinkedIn ↗</a></div>
-      <div class="exp-list">
-        <div class="exp-row"><time>2026</time><div><h3>Cyber Security Analyst</h3><span class="company">Citadel Securities</span><p>Security monitoring, incident investigations, cloud and identity controls, and automation for financial systems.</p></div></div>
-        <div class="exp-row"><time>2025</time><div><h3>Software Engineer</h3><span class="company">Johnson-Lancaster</span><p>Automated technical validation and reporting to help teams identify specification discrepancies.</p></div></div>
-        <div class="exp-row"><time>2025</time><div><h3>Cyber Security Engineer</h3><span class="company">Baptist Health</span><p>Healthcare security monitoring, vulnerability remediation, and safeguards for clinical information systems.</p></div></div>
-        <div class="exp-row"><time>2024–2025</time><div><h3>Cyber Security Analyst</h3><span class="company">Open cloud IT</span><p>Vulnerability scanning, finding validation, remediation tracking, and risk reporting.</p></div></div>
-      </div>
-    </div>
-    <div class="expertise">
-      <div><h4>Security operations</h4><p>Splunk · LogRhythm · threat investigation · incident response</p></div>
-      <div><h4>Vulnerability management</h4><p>Rapid7 · Nessus · validation · remediation</p></div>
-      <div><h4>Identity & cloud</h4><p>Okta · Active Directory · MFA · AWS · Azure</p></div>
-      <div><h4>Engineering</h4><p>Python · PowerShell · security automation · Git</p></div>
-    </div>
-  </div>
-</section>
-<section class="section writing-section" id="writing">
-  <div class="wrap"><div class="section-head"><div><div class="label">04 / Field notes</div><h2>Things worth writing down.</h2></div><p>Notes on the questions I investigate, the methods I use, and the lessons that stick.</p></div>
-    <div class="writing-grid">
-      <a class="writing-card" href="post-civic311.html"><small>December 2026 · Applied research</small><h3>Did the city really close that request?</h3><p>Inside Civic311's approach to verifying service-request status using supporting operational records.</p><span class="project-link">Read article ↗</span></a>
-      <a class="writing-card" href="post-scan-validation.html"><small>December 2026 · Security engineering</small><h3>Before you send a vulnerability report</h3><p>Turning raw scan results into findings engineers can validate and act on.</p><span class="project-link">Read article ↗</span></a>
-    </div>
-  </div>
-</section>
-<section class="contact" id="contact"><div class="wrap contact-grid"><div><div class="label">05 / Contact</div><h2>Let's build something more secure.</h2><p>Interested in security engineering, cybersecurity research, or collaborating on a practical technical project? I'd be glad to connect.</p></div><div class="contact-actions"><a class="btn" href="mailto:venkataganeshreddyannapureddy@gmail.com?subject=Hello%20Ganesh">Email me ↗</a><a class="btn btn-alt" href="https://www.linkedin.com/in/ganesh-reddy34/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></section>
+<section class="section" id="projects"><div class="container"><div class="section-title"><div><div class="kicker">01 / Selected projects</div><h2>Featured <span>Projects</span></h2><p>Hands-on work investigating real problems, documenting evidence, and making security more actionable.</p></div><a class="link-text" href="https://github.com/Ganeshredd" target="_blank" rel="noopener noreferrer">View GitHub ↗</a></div>
+<div class="project-grid">
+<a class="project" href="post-civic311.html"><div class="project-top"><div class="project-icon"><svg viewBox="0 0 30 30"><path d="M4 25h22M7 25V12l8-6 8 6v13M11 16h3m3 0h3m-9 5h3m3 0h3"/></svg></div><span class="project-type">Research · Data integrity</span></div><div class="project-content"><h3>Civic311</h3><p>Verifying whether public 311 service-request closures are supported by consistent work-order evidence. Designed for reproducible reviews, not assumptions.</p><div class="skills-tags"><span>Python</span><span>Evidence analysis</span><span>Data validation</span></div><span class="project-link">View case study <span>↗</span></span></div></a>
+<a class="project" href="post-scan-validation.html"><div class="project-top"><div class="project-icon"><svg viewBox="0 0 30 30"><path d="M15 2 26 6v9c0 7-5 11-11 14C9 26 4 22 4 15V6L15 2Z"/><path d="m9 15 4 4 8-8"/></svg></div><span class="project-type">Security engineering</span></div><div class="project-content"><h3>Vulnerability Validation</h3><p>A method for separating raw scanner alerts from defensible findings through evidence checks, false-positive review, risk context, and rescanning.</p><div class="skills-tags"><span>Nessus</span><span>Rapid7</span><span>Risk analysis</span></div><span class="project-link">Explore methodology <span>↗</span></span></div></a>
+<a class="project" href="https://github.com/Ganeshredd" target="_blank" rel="noopener noreferrer"><div class="project-top"><div class="project-icon"><svg viewBox="0 0 30 30"><path d="m10 8-7 7 7 7m10-14 7 7-7 7M18 5l-6 20"/></svg></div><span class="project-type">Open source · Automation</span></div><div class="project-content"><h3>Security Engineering Lab</h3><p>Python projects and open-source contributions exploring security tooling, software reliability, automation, and applied research.</p><div class="skills-tags"><span>Python</span><span>GitHub</span><span>Security tooling</span></div><span class="project-link">Browse repositories <span>↗</span></span></div></a>
+</div></div></section>
+<section class="section" id="experience" style="padding-top:12px"><div class="container experience-layout">
+<div class="experience-panel"><h2 class="panel-title"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3m-13 6h18"/></svg>Experience Highlights</h2><div class="timeline">
+<div class="job"><h3>Cyber Security Analyst</h3><div class="job-company">Citadel Securities</div><div class="job-date">2026</div><p>SIEM monitoring, incident investigation, access controls, and automation supporting enterprise security.</p></div>
+<div class="job"><h3>Software Engineer</h3><div class="job-company">Johnson-Lancaster</div><div class="job-date">2025</div><p>Automated engineering checks and discrepancy reporting to improve consistency and reduce manual review.</p></div>
+<div class="job"><h3>Cyber Security Engineer</h3><div class="job-company">Baptist Health</div><div class="job-date">2025</div><p>Security monitoring, identity controls, and vulnerability remediation in healthcare environments.</p></div>
+<div class="job"><h3>Cyber Security Analyst</h3><div class="job-company">Open cloud IT</div><div class="job-date">2024–2025</div><p>Vulnerability scanning, validation of findings, risk reporting, and remediation tracking.</p></div>
+</div></div>
+<div class="tool-panel" id="skills"><h2 class="panel-title"><svg viewBox="0 0 24 24"><path d="M12 2 21 7l-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5"/></svg>Skills & Tools</h2>
+<div class="tool-group"><strong>Security operations</strong><div class="tool-pills"><span>Splunk</span><span>LogRhythm</span><span>SIEM</span><span>Incident response</span></div></div>
+<div class="tool-group"><strong>Vulnerability management</strong><div class="tool-pills"><span>Nessus</span><span>Rapid7</span><span>Qualys</span><span>Finding validation</span></div></div>
+<div class="tool-group"><strong>Cloud & identity</strong><div class="tool-pills"><span>AWS</span><span>Azure</span><span>Okta</span><span>Active Directory</span><span>MFA</span></div></div>
+<div class="tool-group"><strong>Engineering</strong><div class="tool-pills"><span>Python</span><span>PowerShell</span><span>Bash</span><span>Git</span><span>Automation</span></div></div>
+<div class="tool-group"><strong>Security frameworks</strong><div class="tool-pills"><span>Zero Trust</span><span>NIST</span><span>MITRE ATT&CK</span><span>IAM</span></div></div>
+</div></div></section>
+<section class="section about-section" id="about"><div class="container about-grid"><div class="about-art" aria-hidden="true"><div class="shield-visual"><svg viewBox="0 0 120 130"><path d="M60 6 108 26v40c0 28-18 46-48 60C30 112 12 94 12 66V26L60 6Z"/><path d="m37 66 16 16 33-36"/></svg></div><span class="art-chip first">ZERO TRUST · IAM</span><span class="art-chip second">SECURITY BY EVIDENCE</span></div>
+<div><div class="kicker">02 / About me</div><h2>Beyond the alerts. <span>Into the evidence.</span></h2><p>I'm a cybersecurity engineer with experience in financial services, healthcare, and enterprise IT. I enjoy investigating threats, validating vulnerabilities, strengthening identity controls, and building small tools that make complex security tasks clearer.</p><p>I earned my master's in Cybersecurity from the University of South Florida and am pursuing a Ph.D. in Information Technology with an Information Security focus at the University of the Cumberlands.</p><p>My research interests include digital trust, Zero Trust, threat detection, security automation, and secure adoption of new technologies.</p><div class="about-stats"><div class="about-stat"><strong>M.S. Cybersecurity</strong><span>University of South Florida</span></div><div class="about-stat"><strong>Ph.D. studies</strong><span>University of the Cumberlands</span></div></div></div></div></section>
+<section class="section" id="writing"><div class="container"><div class="section-title"><div><div class="kicker">03 / Writing & research</div><h2>Ideas worth <span>sharing.</span></h2><p>Short practical notes on cybersecurity work, verification, and open research questions.</p></div></div><div class="writing-grid">
+<a href="post-civic311.html" class="article-link"><small>Applied research · December 2026</small><h3>When does “closed” really mean completed?</h3><p>Exploring how Civic311 checks public service-request statuses against work-order evidence.</p><span class="link-text">Read article ↗</span></a>
+<a href="post-scan-validation.html" class="article-link"><small>Security engineering · December 2026</small><h3>Before you send a vulnerability report</h3><p>Why raw scan findings require validation, context, and follow-through before they become useful.</p><span class="link-text">Read article ↗</span></a>
+</div></div></section>
+<section class="contact-section" id="contact"><div class="container"><div class="contact-card"><div><div class="kicker">04 / Let's connect</div><h2>Let's build <span>something secure.</span></h2><p>Have a security engineering opportunity, research collaboration, or open-source project in mind? I'd love to hear about it.</p></div><div class="buttons"><a class="btn btn-primary" href="mailto:venkataganeshreddyannapureddy@gmail.com?subject=Hello%20Ganesh">Get in touch ↗</a><a class="btn btn-secondary" href="https://www.linkedin.com/in/ganesh-reddy34/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></div></section>
 </main>
-<footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Ganesh Reddy · Built with care.</span><div class="footer-links"><a href="#home">Back to top ↑</a><a href="https://github.com/Ganeshredd" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/ganesh-reddy34/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://ganeshredd.github.io/ganesh_portfolio/">Portfolio archive</a></div></div></footer>
+<footer><div class="container footer-inner"><span>© <span id="year">2026</span> Ganesh Reddy. Built for clarity, security, and purpose.</span><div class="footer-links"><a href="#home">Back to top ↑</a><a href="https://github.com/Ganeshredd" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/ganesh-reddy34/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div></footer>
 <script>
 (function(){
-  const btn=document.getElementById('menuToggle');
-  const nav=document.getElementById('navLinks');
-  btn.addEventListener('click',function(){const open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close navigation':'Open navigation');btn.textContent=open?'✕ Close':'☰ Menu';});
-  nav.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰ Menu';btn.setAttribute('aria-label','Open navigation');});});
-  document.getElementById('year').textContent=new Date().getFullYear();
+var btn=document.getElementById('menuBtn'),nav=document.getElementById('navigation');
+btn.addEventListener('click',function(){var open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close menu':'Open menu');btn.textContent=open?'✕':'☰';});
+nav.querySelectorAll('a').forEach(function(el){el.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰';});});
+document.getElementById('year').textContent=String(new Date().getFullYear());
 })();
 </script>
-</body>
-</html>
+</body></html>
