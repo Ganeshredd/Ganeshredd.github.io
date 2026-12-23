@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Civic311 checks whether a “closed” city request was really done · Ganesh Reddy</title>
-<meta name="description" content="The four checks behind Civic311, how it keeps evidence trustworthy, and first results.">
+<title>Civic311 Records Watch | Ganesh Reddy</title>
+<meta name="description" content="Civic311 municipal service-record integrity research, Chicago exploratory baseline, and policy-aware verification prototype.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -28,28 +28,23 @@ footer{padding:24px;text-align:center;color:var(--mute);font-size:14px;border-to
 <body>
 <header class="top"><a href="index.html">Ganesh Reddy</a><a class="b" href="index.html#writing">All writing</a></header>
 <article>
-<div class="meta m">Dec 2026<span class="tag">Research</span></div>
-<h1>How Civic311 checks whether a “closed” city request was really done</h1>
-<p class="lede">A 311 request marked “closed” tells you the city says the job is done. It doesn’t tell you the job was done. Civic311 is my attempt to check the difference with evidence.</p>
-<h2>The question</h2>
-<p>Cities publish service-request data: potholes, streetlights, missed pickups. Each request has a status, and many link to work orders that crews complete in the field. If those two records disagree, either the data is wrong or the work didn’t happen the way the status says. Both are worth knowing.</p>
-<h2>Four checks</h2>
-<p>Civic311 runs every closed request through configurable rules that look for four kinds of trouble:</p>
-<ul>
-<li><b>Conflicting status:</b> the request is closed, but its linked work order is still open or was cancelled.</li>
-<li><b>Missing evidence:</b> the request is closed with no work order or other record showing work was done.</li>
-<li><b>Incomplete relationships:</b> links between requests and work orders that point nowhere or don’t line up.</li>
-<li><b>Timestamp anomalies:</b> for example, a request closed before its work order was completed.</li>
-</ul>
-<h2>Keeping the evidence trustworthy</h2>
-<p>A finding is only useful if someone else can reproduce it. Civic311 hashes source data with SHA-256 so I can show the records weren’t altered, and every flag points back to the exact source records behind it. The rules are configurable, so a reviewer can see what was checked and change it.</p>
-<h2>First results</h2>
-<div class="box"><p style="margin:0">I reviewed <b>20,662</b> government records covering <b>20,291</b> unique service requests and <b>19,436</b> work orders. The engine flagged <b>5,378</b> requests for evidence review and found <b>36</b> potential status inconsistencies.</p></div>
-<p>“Potential” is doing real work in that sentence. A flag means the records disagree, not that anyone did something wrong. Each one needs validation before it’s a finding, which is why I built a Streamlit dashboard for reviewing the evidence behind every flagged request. The engine’s 10 automated tests all pass, but tests prove the code does what I meant, not that the data means what I think.</p>
-<h2>What’s next</h2>
-<p>I’ve filed public records requests in Chicago, San Antonio and Tampa to see whether the same checks hold up across cities with different systems and data formats. If they do, Civic311 becomes a reusable way to audit public service data. If they don’t, I’ll learn where the rules need to bend.</p>
+<div class="meta m">Updated December 23, 2026<span class="tag">Independent research</span></div>
+<h1>Civic311 Records Watch: strengthening public service-record integrity</h1>
+<p class="lede">Civic311 is an independent, configurable framework for screening and verifying municipal service-record consistency, not a determination of whether physical work occurred.</p>
+<h2>Research objective</h2>
+<p>The aim is to develop a reproducible, evidence-based process for identifying records that warrant review, reconciling discrepancies against documented local rules, and eventually supporting agency-approved advisory checks before closure.</p>
+<h2>Chicago exploratory baseline</h2>
+<p>The frozen baseline uses three city-supplied workbooks covering pothole requests opened January–March 2026. It preserves the relationship between requests and linked work orders and reports aggregate results only.</p>
+<div class="box"><p style="margin:0"><strong>20,662</strong> source rows; <strong>20,291</strong> unique requests; <strong>20,170</strong> completed requests; <strong>36</strong> completed requests with an active linked order (0.178%); and <strong>5,378</strong> unique requests meeting at least one exploratory screen.</p></div>
+<p>These are screening results, not proven false closures or policy violations. The current exports cannot independently establish physical repairs, historical work-order transitions or applicable disposition rules.</p>
+<h2>Verification prototype (v0.4)</h2>
+<p>The read-only prototype separates screening from verification. It checks traceable status and association history against configured policy, then routes consistent records, unresolved evidence and rule inconsistencies to distinct review outcomes. A real agency pilot, live write access and automatic changes are not implemented.</p>
+<p>Source hashes, configurable mappings and automated tests support reproducibility. The verification component has been exercised using synthetic local policy examples; real-world event-level validation is still pending.</p>
+<h2>Next research steps</h2>
+<p>Independent validation will require event histories and documented local policies. Additional jurisdictions can be integrated only when suitable records are available and their coverage and meanings are validated. Cross-city comparison, scholarly publication and pilot adoption are future work.</p>
+<p><a href="https://github.com/Ganeshredd/civic311" target="_blank" rel="noopener noreferrer">Source repository, reproducibility instructions and research design ↗</a></p>
 <a class="back" href="index.html#writing">← Back to all writing</a>
 </article>
-<footer>© 2026 Venkataganesh Reddy Annapureddy · <a href="https://ganeshredd.github.io/ganesh_portfolio/">Portfolio</a></footer>
+<footer>© 2026 Venkataganesh Reddy Annapureddy · <a href="https://ganeshredd.github.io/">Portfolio</a></footer>
 </body>
 </html>
